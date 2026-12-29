@@ -2,7 +2,7 @@
 <html lang="es" class="auth">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://ederrhtjtmynqwbclxnh.supabase.co wss://ederrhtjtmynqwbclxnh.supabase.co https://ve.dolarapi.com https://co.dolarapi.com https://api.yadio.io https://open.er-api.com https://shaddageo.github.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://ederrhtjtmynqwbclxnh.supabase.co wss://ederrhtjtmynqwbclxnh.supabase.co https://ve.dolarapi.com https://co.dolarapi.com https://api.yadio.io https://open.er-api.com https://misfondos.github.io; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1053,6 +1053,14 @@ comisión 30
     </div>
   </div></div>
 </div>
+<div class="overlay" id="movedModal" style="z-index:250" onclick="if(event.target===this)closeModal('movedModal')">
+  <div class="modal"><div class="grab"></div><div class="mhead"><h3>🏠 Nos mudamos</h3><button class="xbtn" type="button" onclick="closeModal('movedModal')" aria-label="Cerrar">×</button></div><div class="mbody help">
+    <p class="hlead">Mis Fondos ahora está en <b>misfondos.github.io</b>. Tus movimientos ya están allá: solo entra con tu mismo correo y contraseña.</p>
+    <h4>📱 En el iPhone</h4>
+    <ul><li>Abre <b>Safari</b> y escribe <b>misfondos.github.io</b></li><li>Entra con tu correo y tu contraseña</li><li>Toca <b>Compartir → Agregar a pantalla de inicio</b></li><li>Borra el ícono viejo cuando veas tus movimientos en el nuevo</li></ul>
+    <h4>💻 En la computadora</h4>
+    <ul><li>Toca el botón de abajo, entra y guarda la página en favoritos</li></ul>
+  </div><div class="foot"><button class="btn primary" type="button" onclick="goNew()" style="flex:1">Ir a la nueva dirección</button></div></div></div>
 <div class="overlay" id="helpModal" onclick="if(event.target===this)closeModal('helpModal')">
   <div class="modal"><div class="grab"></div><div class="mhead"><h3>❓ ¿Cómo funciona?</h3><button class="xbtn" type="button" onclick="closeModal('helpModal')" aria-label="Cerrar">×</button></div><div class="mbody help">
     <p class="hlead">Anota cada vez que entra o sale dinero, y la app te dice cuánto tienes, dónde y de quién es.</p>
@@ -2067,8 +2075,13 @@ document.querySelectorAll('.overlay').forEach(o=>{new MutationObserver(syncLock)
 document.querySelectorAll('.field').forEach(f=>{const l=f.querySelector('label'),i=f.querySelector('input,select,textarea');if(l&&i&&i.id&&!l.htmlFor)l.htmlFor=i.id;});
 Object.entries({fType:'Filtrar por tipo',fOwner:'Filtrar por titular',fAcct:'Filtrar por cuenta'}).forEach(([id,t])=>{const e=document.getElementById(id);if(e&&!e.getAttribute('aria-label'))e.setAttribute('aria-label',t);});
 /* ===== Aviso de versión nueva ===== */
-const BUILD='2026-12-21a',APP_URL='https://shaddageo.github.io/mis-fondos/';let UPD_AT=0;
-async function checkUpdate(){if(Date.now()-UPD_AT<10*60000)return;UPD_AT=Date.now();
+const BUILD='2026-12-29a',APP_URL='https://misfondos.github.io/',MOVED=location.hostname==='shaddageo.github.io';let UPD_AT=0;
+/* Dirección vieja: la app sigue funcionando, con un aviso que lleva a la nueva */
+function movedBar(){if(!MOVED||$('#updBar'))return;const b=document.createElement('div');b.id='updBar';b.className='updbar';
+  b.innerHTML=`<span>🏠 Nos mudamos de dirección</span><button type="button" onclick="$('#movedModal').classList.add('open')">Ver cómo</button><button type="button" aria-label="Cerrar aviso" style="background:none;color:#fff;padding:8px 10px;margin-left:-8px" onclick="this.parentNode.remove()">×</button>`;document.body.appendChild(b);}
+async function goNew(){if(USER&&DIRTY){await push();if(DIRTY){alert('Todavía hay cambios sin guardar en la nube. Revisa tu internet y vuelve a tocar el botón.');return;}}location.href=APP_URL;}
+if(MOVED)setTimeout(movedBar,1500);
+async function checkUpdate(){if(MOVED||Date.now()-UPD_AT<10*60000)return;UPD_AT=Date.now();
   try{const t=await (await fetch(APP_URL+'index.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD&&!$('#updBar')){const b=document.createElement('div');b.id='updBar';b.className='updbar';
       b.innerHTML=`<span>✨ Hay una versión nueva de Mis Fondos</span><button type="button" onclick="${location.href.startsWith(APP_URL)?'location.reload()':`location.href='${APP_URL}'`}">Actualizar</button>`;document.body.appendChild(b);}}catch(e){}}
